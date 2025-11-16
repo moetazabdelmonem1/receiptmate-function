@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Membership Cancelled</title>
+  <style>
+    body {
+      font-family: system-ui, sans-serif;
+      text-align: center;
+      margin-top: 20vh;
+      color: #a00;
+    }
+    a {
+      color: #007bff;
+      text-decoration: none;
+    }
+  </style>
+  <script>
+    window.addEventListener("load", () => {
+      if (window.flutter_inappwebview) {
+        window.flutter_inappwebview.callHandler('checkoutStatus', { status: 'cancel' });
+      }
+    });
+  </script>
+</head>
+<body>
+  <h1>❌ Payment Cancelled</h1>
+  <p>You can return to the app and retry your checkout.</p>
+</body>
+</html>

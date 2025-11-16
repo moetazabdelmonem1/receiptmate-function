@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Membership Redirect | ReceiptMate</title>
+  <style>
+    body {
+      font-family: system-ui, sans-serif;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      height: 100vh;
+      margin: 0;
+      text-align: center;
+    }
+    .loading { font-size: 1.2rem; color: #666; }
+    .success { color: green; font-weight: bold; }
+    .error { color: red; font-weight: bold; }
+  </style>
+</head>
+<body>
+  <div id="message" class="loading">Redirecting...</div>
+
+  <script>
+    (function() {
+      const params = new URLSearchParams(window.location.search);
+      const status = params.get('status');
+      const sessionId = params.get('session_id');
+      const membershipId = params.get('membershipId');
+
+      const message = document.getElementById('message');
+
+      function isMobileApp() {
+        // Detect in-app browsers or mobile user agents
+        const ua = navigator.userAgent || '';
+        return /receiptmate|flutter|iphone|android/i.test(ua);
+      }
+
+      if (status === 'success') {
+        message.textContent = 'Payment successful! Completing setup...';
+        
+        const appUrl = `receiptmate://membership/success?session_id=${sessionId || ''}&membershipId=${membershipId || ''}`;
+        
+        if (isMobileApp()) {
+          // Try to open in app
+          window.location.href = appUrl;
+          // Fallback to success page after 2s
+          setTimeout(() => window.location.href = '/membership/success.html', 2000);
+        } else {
+          // Show success directly for browser users
+          window.location.href = '/membership/success.html';
+        }
+      } else if (status === 'cancel') {
+        message.textContent = 'Payment canceled. You can try again anytime.';
+        message.className = 'error';
+      } else {
+        message.textContent = 'Invalid redirect link.';
+        message.className = 'error';
+      }
+    })();
+  </script>
+</body>
+</html>

@@ -1,0 +1,12 @@
+// models/userConfiguration.ts
+import * as admin from "firebase-admin";
+import { MembershipTierCode } from "./membershiptier";
+
+export interface UserConfiguration {
+  userId: string;
+  country: string;
+  language: string;
+  acceptedTerms: boolean;
+  createdAt: admin.firestore.Timestamp;
+  updatedAt: admin.firestore.Timestamp;
+}

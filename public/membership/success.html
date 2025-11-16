@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Membership Success</title>
+  <style>
+    body {
+      font-family: system-ui, sans-serif;
+      text-align: center;
+      margin-top: 20vh;
+      color: #0a0;
+    }
+  </style>
+  <script>
+    window.addEventListener("load", () => {
+      const params = new URLSearchParams(window.location.search);
+      const sessionId = params.get("session_id");
+
+      // Inform Flutter WebView
+      if (window.flutter_inappwebview) {
+        window.flutter_inappwebview.callHandler('checkoutStatus', {
+          status: 'success',
+          sessionId
+        });
+      }
+    });
+  </script>
+</head>
+<body>
+  <h1>✅ Payment Successful!</h1>
+  <p>Your membership has been activated.</p>
+  <p>You can close this page now.</p>
+</body>
+</html>

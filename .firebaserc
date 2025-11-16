@@ -1,0 +1,8 @@
+{
+  "projects": {
+    "default": "receiptmate-3ea09",
+    "dev": "receiptmate-3ea09"
+  },
+  "targets": {},
+  "etags": {}
+}
